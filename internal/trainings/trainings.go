@@ -24,7 +24,7 @@ func (t *Training) Parse(datastring string) (err error) {
 	}
 	stepsPart, err := strconv.Atoi(activity3Parts[0])
 	if err != nil {
-		return fmt.Errorf("ошибка в данных о количестве шагов %v", err)
+		return fmt.Errorf("ошибка в данных о количестве шагов %w", err)
 	}
 	if stepsPart <= 0 {
 		return fmt.Errorf("количество шагов должно быть больше нуля")
@@ -38,7 +38,7 @@ func (t *Training) Parse(datastring string) (err error) {
 
 	timePart, err := time.ParseDuration(activity3Parts[2])
 	if err != nil {
-		return fmt.Errorf("ошибка разбора времени: %v", err)
+		return fmt.Errorf("ошибка разбора времени: %w", err)
 	}
 	if timePart <= 0 {
 		return fmt.Errorf("количество времени должно быть больше нуля")
@@ -58,12 +58,12 @@ func (t Training) ActionInfo() (string, error) {
 	case "Ходьба":
 		calcCalories, err = spentenergy.WalkingSpentCalories(t.Steps, t.Personal.Weight, t.Personal.Height, t.Duration)
 		if err != nil {
-			return "", fmt.Errorf("ошибка расчёта калорий при ходьбе %v", err)
+			return "", fmt.Errorf("ошибка расчёта калорий при ходьбе %w", err)
 		}
 	case "Бег":
 		calcCalories, err = spentenergy.RunningSpentCalories(t.Steps, t.Personal.Weight, t.Personal.Height, t.Duration)
 		if err != nil {
-			return "", fmt.Errorf("ошибка расчёта калорий при беге %v", err)
+			return "", fmt.Errorf("ошибка расчёта калорий при беге %w", err)
 		}
 	default:
 		return "", fmt.Errorf("неизвестный тип тренировки, текущий тип %s", t.TrainingType)

@@ -23,7 +23,7 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 	}
 	stepsPart, err := strconv.Atoi(activity2Parts[0])
 	if err != nil {
-		return fmt.Errorf("ошибка в данных о количестве шагов %v", err)
+		return fmt.Errorf("ошибка в данных о количестве шагов %w", err)
 	}
 	if stepsPart <= 0 {
 		return fmt.Errorf("количество шагов должно быть больше нуля")
@@ -32,7 +32,7 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 
 	timePart, err := time.ParseDuration(activity2Parts[1])
 	if err != nil {
-		return fmt.Errorf("ошибка в данных о количестве времени %v", err)
+		return fmt.Errorf("ошибка в данных о количестве времени %w", err)
 	}
 	if timePart <= 0 {
 		return fmt.Errorf("количество времени должно быть больше нуля")
@@ -47,7 +47,7 @@ func (ds DaySteps) ActionInfo() (string, error) {
 
 	totalCalories, err := spentenergy.WalkingSpentCalories(ds.Steps, ds.Weight, ds.Height, ds.Duration)
 	if err != nil {
-		return "", fmt.Errorf("ошибка расчёта калорий %v", err)
+		return "", fmt.Errorf("ошибка расчёта калорий %w", err)
 	}
 
 	return fmt.Sprintf("Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.\n",

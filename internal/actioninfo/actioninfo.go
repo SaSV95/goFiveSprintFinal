@@ -21,6 +21,7 @@ func Info(dataset []string, dp DataParser) {
 		totalInfo, err := dp.ActionInfo()
 		if err != nil {
 			log.Printf("ошибка вывода информации об активности %v\n", err)
+			continue
 		}
 
 		fmt.Println(totalInfo)
